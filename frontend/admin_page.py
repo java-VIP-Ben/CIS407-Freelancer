@@ -106,7 +106,7 @@ class AdminPage(ctk.CTkFrame):
             label = name + (' *' if col['notnull'] and col['dflt_value'] is None else '')
             if name in foreign:
                 fk = foreign[name]
-                label += f' → {fk["table"]}'
+                label = fk["table"]
             field = ctk.CTkFrame(self.form, fg_color='transparent')
             field.grid(row=index // 2, column=index % 2, sticky='ew', padx=8, pady=3)
             ctk.CTkLabel(field, text=label, anchor='w').pack(fill='x')
